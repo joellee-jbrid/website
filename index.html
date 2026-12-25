@@ -209,32 +209,34 @@
       </div>
     </section>
 
-    <!-- Curving road -->
-    <img class="wide-photo wide-photo--band" src="images/photo_curving_road_large.webp"
-         srcset="images/photo_curving_road_phone.webp 800w, images/photo_curving_road_medium.webp 1300w, images/photo_curving_road_large.webp 2000w"
-         sizes="100vw" alt="An asphalt road curving through a desert beside a pale, dry plain." width="2000" height="1333" loading="lazy">
-
     <!-- 6. Questions -->
-    <section class="section ivory">
+    <section class="section dark charcoal faq">
+      <!-- Decorative background. The color, blur, and overlay are set in styles.css. -->
+      <div class="faq__photo" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 599px)" srcset="images/photo_curving_road_phone.webp" width="244" height="720">
+          <img src="images/photo_curving_road_large.webp" alt="" width="2000" height="1333" loading="lazy">
+        </picture>
+      </div>
       <div class="wrap split" data-fade>
         <h2>Questions</h2>
         <div class="questions">
-          <div>
-            <h3>What should I send first?</h3>
+          <details>
+            <summary><h3>What should I send first?</h3></summary>
             <p>The project location, specification, bitumen and aggregate details, any past test results, and your deadline.</p>
-          </div>
-          <div>
-            <h3>What if my materials cannot meet the requirement?</h3>
+          </details>
+          <details>
+            <summary><h3>What if my materials cannot meet the requirement?</h3></summary>
             <p>We will tell you and show you the data.</p>
-          </div>
-          <div>
-            <h3>Does the package replace project approval?</h3>
+          </details>
+          <details>
+            <summary><h3>Does the package replace project approval?</h3></summary>
             <p>No. Final approval stays with the responsible agency and project engineer.</p>
-          </div>
-          <div>
-            <h3>Can you design only the binder or only the mixture?</h3>
+          </details>
+          <details>
+            <summary><h3>Can you design only the binder or only the mixture?</h3></summary>
             <p>Yes. We can scope the package to your project.</p>
-          </div>
+          </details>
         </div>
       </div>
     </section>
@@ -247,9 +249,14 @@
         <div class="about__person">
           <p class="about__name">Joel Lee</p>
           <p class="about__title">Founder, CEO</p>
+          <div class="education">
+            <p class="education__label">Education</p>
+            <img class="education__logo" src="images/georgia_tech.webp" alt="Georgia Tech" width="2000" height="451" loading="lazy">
+            <p class="education__degree">Civil Engineering ’28</p>
+          </div>
         </div>
         <span class="about__divider" aria-hidden="true"></span>
-        <p class="lead about__text">JBRID was founded by Joel Lee, a civil engineering student at Georgia Tech whose work focuses on asphalt binder and mixture development.</p>
+        <p class="lead about__text">JBRID was founded by Joel Lee, whose work focuses on asphalt binder and mixture development.</p>
       </div>
     </section>
 
@@ -273,7 +280,6 @@
       </div>
       <div class="site-footer__contact">
         <a href="mailto:info@jbrid.com">info@jbrid.com</a>
-        <a href="tel:+17747019929">774.701.9929</a>
       </div>
       <p>Copyright 2026 JBRID</p>
     </div>

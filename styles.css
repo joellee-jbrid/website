@@ -121,10 +121,6 @@ h3, dt { font-size: 1.375rem; font-weight: 400; line-height: 1.3; }
 .section--photo { padding-bottom: 0; }
 .section--photo .wide-photo { margin-top: var(--section-space); }
 
-@media (min-width: 760px) {
-  .wide-photo--band { aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 80%; }
-}
-
 /* ---------- Buttons and links ---------- */
 
 .button {
@@ -534,8 +530,72 @@ h3, dt { font-size: 1.375rem; font-weight: 400; line-height: 1.3; }
 
 /* ---------- 6. Questions ---------- */
 
-.questions { display: grid; gap: 2.5rem; }
-.questions p { margin-top: 0.625rem; max-width: 34rem; }
+.faq { --overlay: 0.9; position: relative; }
+.faq > .wrap { position: relative; }
+
+/* The road photo keeps a fixed size and is anchored to the top, so opening
+   a question uncovers more of it instead of moving or resizing it. */
+.faq__photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  --fade: linear-gradient(transparent 2px, #000 7rem, #000 calc(100% - 7rem), transparent calc(100% - 2px));
+  -webkit-mask-image: var(--fade);
+  mask-image: var(--fade);
+}
+.faq__photo img {
+  position: absolute;
+  top: -0.75rem;
+  right: -0.75rem;
+  width: max(100% + 1.5rem, 30rem);
+  aspect-ratio: 244 / 720;
+  object-fit: cover;
+  max-width: none;
+  filter: saturate(0.5) blur(2px);
+  transform: translateY(-20%);
+}
+
+/* Charcoal overlay. The mask above fades the photo out at the top and bottom edges. */
+.faq__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--charcoal);
+  opacity: var(--overlay);
+}
+
+@media (min-width: 600px) {
+  .faq { --overlay: 0.86; }
+  .faq__photo img { top: 0; width: max(100% + 1.5rem, 176rem); aspect-ratio: 2000 / 1333; transform: translateY(-50%); }
+}
+
+.questions details + details { border-top: 1px solid rgb(237 234 226 / 0.2); }
+.questions summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding-block: 1.5rem;
+  cursor: pointer;
+  list-style: none;
+}
+.questions summary::-webkit-details-marker { display: none; }
+.questions details:first-child summary { padding-top: 0.5rem; }
+.questions [open] summary { padding-bottom: 1rem; }
+.questions p { max-width: 34rem; margin-top: 0.5rem; padding-bottom: 1.75rem; }
+
+/* Plus when closed, minus when open */
+.questions summary::after {
+  content: "";
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.4rem;
+  background:
+    linear-gradient(var(--amber), var(--amber)) center / 100% 1.5px no-repeat,
+    linear-gradient(var(--amber), var(--amber)) center / 1.5px 100% no-repeat;
+}
+.questions [open] summary::after { background-size: 100% 1.5px, 0 0; }
 
 /* ---------- 7. About ---------- */
 
@@ -544,6 +604,19 @@ h3, dt { font-size: 1.375rem; font-weight: 400; line-height: 1.3; }
 .about__person { margin-top: 1.5rem; }
 .about__name { font-size: 1.625rem; font-weight: 300; line-height: 1.3; }
 .about__title { color: var(--sage); }
+
+.education { display: grid; justify-items: start; gap: 12px; margin-top: 32px; }
+.education p { line-height: 1.4; }
+.education__label { color: var(--sage); font-size: 0.875rem; }
+.education__degree { font-size: 1rem; }
+/* Official file for dark backgrounds, keep unaltered. The negative margin lines
+   it up with the text, because the file has clear space built in. */
+.education__logo { width: 130px; margin-left: -3.6px; }
+
+@media (min-width: 600px) {
+  .education__logo { width: 150px; margin-left: -4.1px; }
+}
+
 .about__divider { width: 4rem; margin-block: 2rem; border-top: var(--line); }
 
 @media (min-width: 960px) {
@@ -625,6 +698,12 @@ h3, dt { font-size: 1.375rem; font-weight: 400; line-height: 1.3; }
    so nothing stays hidden if scripts or motion are unavailable. */
 @media (prefers-reduced-motion: no-preference) {
   .fade-in { animation: fade-in 0.9s ease-out; }
+
+  /* The About section fades in around the Georgia Tech logo, which never animates */
+  .about__layout.fade-in { animation: none; }
+  .about__layout.fade-in > :not(.about__person),
+  .about__layout.fade-in .about__person > :not(.education),
+  .about__layout.fade-in .education > p { animation: fade-in 0.9s ease-out; }
 }
 @keyframes fade-in { from { opacity: 0; } }
 
