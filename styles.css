@@ -1,0 +1,461 @@
+/* ---------- Brand values ---------- */
+
+:root {
+  --charcoal: #17252B;
+  --teal: #173F40;
+  --amber: #C58B50;
+  --ivory: #EDEAE2;
+  --sage: #879795; /* secondary text on charcoal only */
+
+  --header-height: 6.5rem;
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --section-space: clamp(5rem, 11vw, 10rem);
+  --line: 1px solid var(--amber);
+}
+
+@media (min-width: 760px) {
+  :root { --header-height: 5rem; }
+}
+
+/* ---------- Base ---------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body, h1, h2, h3, p, dl, dd, ol { margin: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--charcoal);
+  color: var(--ivory);
+  font: 400 1.0625rem/1.6 Outfit, sans-serif;
+  hyphens: manual;
+  overflow-wrap: break-word;
+}
+
+p, dd { text-wrap: pretty; }
+
+img { display: block; height: auto; }
+
+a { color: inherit; }
+
+h1, h2 {
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h1 { font-size: clamp(2.75rem, 7.4vw, 6.5rem); line-height: 1.04; }
+h2 { font-size: clamp(2.125rem, 4.4vw, 3.75rem); line-height: 1.1; }
+h3, dt { font-size: 1.375rem; font-weight: 400; line-height: 1.3; }
+
+.lead {
+  max-width: 36rem;
+  font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
+  line-height: 1.6;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Focus: amber on dark, charcoal on ivory. Amber buttons are handled below. */
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; }
+.ivory :focus-visible { outline-color: var(--charcoal); }
+
+/* ---------- Section backgrounds ---------- */
+
+.charcoal { background-color: var(--charcoal); color: var(--ivory); }
+.teal { background-color: var(--teal); color: var(--ivory); }
+.ivory { background-color: var(--ivory); color: var(--charcoal); }
+
+.section { padding-block: var(--section-space); }
+
+/* Two ivory sections in a row are parted by a thin amber line */
+.section--joined { padding-top: 0; }
+.section--joined > .wrap::before {
+  content: "";
+  grid-column: 1 / -1;
+  border-top: var(--line);
+  margin-bottom: calc(var(--section-space) - 5rem);
+}
+
+/* Very large cropped gasket, tone on tone. Each section sets its size and place. */
+.pattern { position: relative; overflow: hidden; }
+.pattern > .wrap { position: relative; }
+.pattern::before {
+  content: "";
+  position: absolute;
+  top: var(--pattern-top, auto);
+  right: var(--pattern-right, auto);
+  bottom: var(--pattern-bottom, auto);
+  left: var(--pattern-left, auto);
+  width: var(--pattern-size);
+  aspect-ratio: 1;
+  background: url("images/pattern_gasket_teal.svg") center / contain no-repeat;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.teal.pattern::before { background-image: url("images/pattern_gasket_charcoal.svg"); }
+
+/* ---------- Buttons and links ---------- */
+
+.button {
+  display: inline-block;
+  padding: 1rem 1.75rem;
+  border: 1px solid var(--amber);
+  border-radius: 2px;
+  background: var(--amber);
+  color: var(--charcoal);
+  font: inherit;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.25s, border-color 0.25s;
+}
+.button:hover { background: var(--ivory); border-color: var(--ivory); }
+.button:focus-visible { outline-color: var(--charcoal); outline-offset: -6px; }
+.button[aria-disabled="true"] { cursor: progress; }
+
+.button--small { padding: 0.625rem 1.125rem; font-size: 1rem; }
+
+.text-link {
+  padding-block: 0.5rem;
+  text-decoration: underline;
+  text-decoration-color: var(--amber);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.45em;
+}
+.text-link:hover { text-decoration-thickness: 2px; }
+
+/* ---------- Header ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--charcoal);
+  border-bottom: 1px solid var(--teal);
+}
+
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  align-content: center;
+  gap: 0.25rem 1rem;
+  min-height: var(--header-height);
+}
+
+/* The negative margin lines the gasket up with the page edge
+   (the logo file has clear space built in). */
+.site-header__logo img { width: 8.5rem; margin-left: -0.22rem; }
+
+.site-header__nav {
+  order: 3;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+.site-header__nav a {
+  padding-block: 0.375rem;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  text-underline-offset: 0.5em;
+}
+.site-header__nav a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--amber);
+}
+
+@media (max-width: 359px) {
+  .site-header__inner { column-gap: 0.75rem; }
+  .site-header__logo img { width: 7.5rem; }
+  .site-header__button { padding-inline: 0.75rem; }
+}
+
+@media (min-width: 760px) {
+  .site-header__inner { flex-wrap: nowrap; }
+  .site-header__logo img { width: 11.5rem; margin-left: -0.3rem; }
+  .site-header__nav {
+    order: 0;
+    width: auto;
+    margin-left: auto;
+    margin-right: clamp(0.5rem, 2vw, 2rem);
+    gap: clamp(1.25rem, 3vw, 2.75rem);
+  }
+  .site-header__nav a { font-size: 1rem; }
+}
+
+/* ---------- 1. Opening ---------- */
+
+.opening {
+  --pattern-size: clamp(27rem, 78vw, 76rem);
+  --pattern-top: -13rem;
+  --pattern-right: -13rem;
+  display: flex;
+  align-items: flex-end;
+  min-height: min(calc(100vh - var(--header-height)), 60rem);
+  min-height: min(calc(100svh - var(--header-height)), 60rem);
+  padding-block: clamp(4rem, 9vw, 7rem);
+}
+@media (min-width: 760px) {
+  .opening { --pattern-top: 8%; --pattern-right: -24%; }
+}
+.opening h1 { max-width: 11em; }
+.opening .lead { margin-top: 2rem; }
+.opening__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 2.25rem;
+  margin-top: 2.75rem;
+}
+
+/* ---------- Shared section layouts ---------- */
+
+.split { display: grid; gap: 2.5rem; }
+
+@media (min-width: 900px) {
+  .split {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    column-gap: clamp(3rem, 8vw, 8rem);
+  }
+}
+
+.intro .lead { margin-top: 1.5rem; }
+.note { margin-top: 2.5rem; }
+
+/* ---------- 3. Package ---------- */
+
+.package {
+  --pattern-size: clamp(32rem, 62vw, 62rem);
+  --pattern-top: -28%;
+  --pattern-right: -14%;
+}
+
+.rows { margin-top: clamp(3rem, 6vw, 5.5rem); border-bottom: var(--line); }
+.rows > div {
+  display: grid;
+  gap: 0.5rem;
+  padding-block: clamp(1.5rem, 2.6vw, 2.25rem);
+  border-top: var(--line);
+}
+.rows dt { font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 300; }
+
+@media (min-width: 900px) {
+  .rows > div {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    column-gap: clamp(3rem, 8vw, 8rem);
+    align-items: baseline;
+  }
+}
+
+/* ---------- 4. Requirements ---------- */
+
+.pair { display: grid; gap: 2.5rem; }
+.pair > div { padding-top: 1.25rem; border-top: var(--line); }
+.pair dd { margin-top: 0.75rem; }
+
+@media (min-width: 560px) {
+  .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- 5. Process ---------- */
+
+.process {
+  --pattern-size: clamp(30rem, 58vw, 58rem);
+  --pattern-bottom: -40%;
+  --pattern-right: -18%;
+}
+
+/* A thin amber line runs through a small ring at each step */
+.steps {
+  --ring: 0.8125rem;
+  margin-top: clamp(3rem, 6vw, 5.5rem);
+  padding: 0;
+  list-style: none;
+}
+.steps li {
+  position: relative;
+  padding: 0 0 3rem 2.75rem;
+}
+.steps li:last-child { padding-bottom: 0; }
+.steps li::before {
+  content: "";
+  position: absolute;
+  top: 1.1rem;
+  left: 0;
+  width: var(--ring);
+  height: var(--ring);
+  border: var(--line);
+  border-radius: 50%;
+}
+.steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(1.1rem + var(--ring));
+  bottom: -1.1rem;
+  left: calc(var(--ring) / 2 - 0.5px);
+  border-left: var(--line);
+}
+.steps__number {
+  display: block;
+  color: var(--amber);
+  font-size: 2.75rem;
+  font-weight: 300;
+  line-height: 1.1;
+}
+.steps h3 { margin-top: 0.5rem; }
+.steps p { margin-top: 0.5rem; max-width: 24rem; }
+
+@media (min-width: 760px) {
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .steps li, .steps li:last-child { padding: 2.75rem clamp(1.25rem, 2.8vw, 2.5rem) 0 0; }
+  .steps li::before { top: 0; }
+  .steps li:not(:last-child)::after {
+    top: calc(var(--ring) / 2 - 0.5px);
+    right: 0;
+    bottom: auto;
+    left: var(--ring);
+    border-left: 0;
+    border-top: var(--line);
+  }
+  .steps__number { font-size: 3.5rem; }
+  .steps h3 { margin-top: 1rem; }
+}
+
+/* ---------- 6. Who we help ---------- */
+
+#who h2 { max-width: 15em; }
+.teams { display: grid; gap: 2.5rem; margin-top: clamp(3rem, 6vw, 5.5rem); }
+.teams p { margin-top: 0.75rem; max-width: 26rem; }
+
+@media (min-width: 760px) {
+  .teams {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    row-gap: 0;
+    column-gap: clamp(2rem, 5vw, 5rem);
+  }
+  /* Keeps the three descriptions on one shared line */
+  .teams > div { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+}
+
+/* ---------- 7. Questions ---------- */
+
+.questions { display: grid; gap: 2.5rem; }
+.questions p { margin-top: 0.625rem; max-width: 34rem; }
+
+/* ---------- 8. About ---------- */
+
+.about {
+  --pattern-size: clamp(30rem, 54vw, 54rem);
+  --pattern-top: -40%;
+  --pattern-left: -18%;
+}
+
+/* ---------- 9. Contact ---------- */
+
+.contact {
+  --pattern-size: clamp(30rem, 66vw, 66rem);
+  --pattern-bottom: -24%;
+  --pattern-right: -26%;
+}
+.contact .lead { margin-top: 1.5rem; }
+.contact__logo { width: 15rem; margin: 3.5rem 0 0 -0.52rem; }
+.contact__details {
+  display: grid;
+  justify-items: start;
+  gap: 0.25rem;
+  margin-top: 1.75rem;
+  font-style: normal;
+}
+.contact__details a, .form__status a, .site-footer a {
+  padding-block: 0.25rem;
+  text-decoration-color: var(--amber);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+}
+.contact__details a:hover, .site-footer a:hover { text-decoration-thickness: 2px; }
+.contact__details span { padding-block: 0.25rem; }
+
+.form { display: grid; gap: 1.5rem; align-content: start; }
+
+.field label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+.field label span { font-size: 0.875rem; }
+
+.field input, .field textarea {
+  display: block;
+  width: 100%;
+  min-height: 3.125rem;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid var(--ivory);
+  border-radius: 2px;
+  background: var(--teal);
+  color: var(--ivory);
+  font: inherit;
+  line-height: 1.5;
+}
+.field textarea { resize: vertical; }
+
+/* Keeps the label in view when the page scrolls to a field */
+.field input, .field textarea { scroll-margin-top: 3.5rem; }
+
+/* Errors: a heavier outline plus a written message */
+.field [aria-invalid="true"] { border: 3px solid var(--ivory); }
+.field__error { margin-top: 0.5rem; }
+
+.form__status:empty { display: none; }
+.form__status { margin-top: 1.5rem; padding: 1rem 1.25rem; border: var(--line); }
+.form__privacy { margin-top: 1.5rem; font-size: 0.9375rem; }
+
+@media (min-width: 560px) {
+  .form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .field--wide { grid-column: 1 / -1; }
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer { padding-block: 3.5rem; }
+.site-footer__inner { display: grid; gap: 2rem; }
+.site-footer__logo { width: 11.5rem; margin: 0 0 0.5rem -0.3rem; }
+.site-footer p { color: var(--sage); }
+.site-footer__contact { display: grid; justify-items: start; }
+
+@media (min-width: 760px) {
+  .site-footer__inner {
+    grid-template-columns: 1fr auto auto;
+    align-items: end;
+    column-gap: clamp(3rem, 8vw, 8rem);
+  }
+}
+
+/* ---------- Motion ---------- */
+
+/* Content is visible by default. script.js adds .fade-in as a block arrives,
+   so nothing stays hidden if scripts or motion are unavailable. */
+@media (prefers-reduced-motion: no-preference) {
+  .fade-in { animation: fade-in 0.9s ease-out; }
+}
+@keyframes fade-in { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .button { transition: none; }
+}
