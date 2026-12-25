@@ -40,8 +40,7 @@
       </a>
       <nav class="site-header__nav">
         <a href="#package">Package</a>
-        <a href="#process">Process</a>
-        <a href="#who">Who we help</a>
+        <a href="#compare">Compare</a>
         <a href="#about">About</a>
       </nav>
       <a class="button button--small site-header__button" href="#contact">Start a project</a>
@@ -51,7 +50,13 @@
   <main>
 
     <!-- 1. Opening -->
-    <section class="opening dark charcoal pattern">
+    <section class="opening dark charcoal photo">
+      <picture>
+        <source media="(max-width: 759px)" srcset="images/photo_night_road_phone.webp">
+        <img class="photo__image" src="images/photo_night_road_large.webp"
+             srcset="images/photo_night_road_medium.webp 1300w, images/photo_night_road_large.webp 2000w"
+             sizes="100vw" alt="" width="2000" height="1307" fetchpriority="high">
+      </picture>
       <div class="wrap">
         <h1>Asphalt, designed for where it goes.</h1>
         <p class="lead">JBRID designs asphalt binders and mixtures together, around each project's requirements and local materials.</p>
@@ -63,35 +68,59 @@
     </section>
 
     <!-- 2. Problem -->
-    <section class="section ivory">
+    <section class="section section--photo ivory">
       <div class="wrap split" data-fade>
         <h2>Local materials rarely match the specification.</h2>
         <p class="lead">Bitumen, aggregate, climate, and traffic change from place to place. A binder can meet its grade and still perform poorly with the local aggregate. That is why we design the two together.</p>
       </div>
+      <img class="wide-photo" src="images/photo_road_from_above_large.webp"
+           srcset="images/photo_road_from_above_phone.webp 800w, images/photo_road_from_above_medium.webp 1300w, images/photo_road_from_above_large.webp 2000w"
+           sizes="100vw" alt="A straight asphalt road crossing dry, sandy ground, seen from directly above." width="2000" height="1125" loading="lazy">
     </section>
 
-    <!-- 3. Package -->
-    <section class="section dark teal pattern package" id="package">
-      <div class="wrap" data-fade>
-        <div class="intro">
-          <h2>One complete design package.</h2>
-          <p class="lead">Everything your project needs to understand the design, in one file.</p>
+    <!-- 3. Package. Without scripts, or with reduced motion, all three parts show open.
+         script.js adds .is-scroll (wide screens) or .is-stack (phones and small tablets). -->
+    <section class="section dark teal package" id="package">
+      <div class="package__stage">
+        <div class="wrap">
+          <div class="intro">
+            <h2>One complete design package.</h2>
+            <p class="lead">Everything your project needs to understand the design, <span class="keep-together">in one file.</span></p>
+          </div>
+          <div class="diagram">
+            <span class="diagram__outline" aria-hidden="true"></span>
+            <span class="diagram__lead" aria-hidden="true"></span>
+            <span class="diagram__line" aria-hidden="true"></span>
+            <span class="diagram__fill" aria-hidden="true"></span>
+            <ol class="parts" role="list">
+            <li class="part">
+              <span class="part__frame" aria-hidden="true"></span>
+              <span class="part__dot" aria-hidden="true"></span>
+              <button class="part__point" type="button" aria-labelledby="plan-title" aria-controls="plan-full" aria-expanded="false"></button>
+              <h3 class="part__title" id="plan-title">Test plan</h3>
+              <p class="part__short">What we test, how, and why.</p>
+              <p class="part__full" id="plan-full">We start with your specification, climate, traffic, and local materials. The plan lists the recipes we will compare, the tests each one goes through, and the result it needs to meet.</p>
+            </li>
+            <li class="part">
+              <span class="part__frame" aria-hidden="true"></span>
+              <span class="part__dot" aria-hidden="true"></span>
+              <button class="part__point" type="button" aria-labelledby="results-title" aria-controls="results-full" aria-expanded="false"></button>
+              <h3 class="part__title" id="results-title">Lab results</h3>
+              <p class="part__short">The data behind the recommendation.</p>
+              <p class="part__full" id="results-full">You receive tested recipes and see how each one performed against the requirement, including any that did not pass.</p>
+            </li>
+            <li class="part">
+              <span class="part__frame" aria-hidden="true"></span>
+              <span class="part__dot" aria-hidden="true"></span>
+              <button class="part__point" type="button" aria-labelledby="recipe-title" aria-controls="recipe-full" aria-expanded="false"></button>
+              <h3 class="part__title" id="recipe-title">Recommended recipe</h3>
+              <p class="part__short">The binder, additive, aggregate, and proportions we recommend.</p>
+              <p class="part__full" id="recipe-full">You receive the recommended materials and proportions, with the reasons we chose them. If nothing we tested meets the requirement, we tell you and show you the data.</p>
+            </li>
+            </ol>
+          </div>
+          <p class="note package__note">Need only the binder or only the mixture? We can scope the package to your project.</p>
         </div>
-        <dl class="rows">
-          <div>
-            <dt>Recommended recipe</dt>
-            <dd>The binder, additive, aggregate, and proportions we recommend.</dd>
-          </div>
-          <div>
-            <dt>Test plan</dt>
-            <dd>What was tested, how, and why.</dd>
-          </div>
-          <div>
-            <dt>Lab results</dt>
-            <dd>The data behind the recommendation.</dd>
-          </div>
-        </dl>
-        <p class="note">Need only the binder or only the mixture? We can scope the package to your project.</p>
       </div>
     </section>
 
@@ -115,58 +144,78 @@
       </div>
     </section>
 
-    <!-- 5. Process -->
-    <section class="section dark charcoal pattern process" id="process">
-      <div class="wrap" data-fade>
-        <h2>From specification to tested design.</h2>
-        <ol class="steps" role="list">
-          <li>
-            <span class="steps__number">1</span>
-            <h3>Share</h3>
-            <p>You send the specification, location, and material details.</p>
-          </li>
-          <li>
-            <span class="steps__number">2</span>
-            <h3>Select</h3>
-            <p>We choose a small set of recipes to test.</p>
-          </li>
-          <li>
-            <span class="steps__number">3</span>
-            <h3>Test</h3>
-            <p>An outside laboratory runs the tests.</p>
-          </li>
-          <li>
-            <span class="steps__number">4</span>
-            <h3>Deliver</h3>
-            <p>You receive the recommended design with the data behind it.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- 6. Who we help -->
-    <section class="section ivory" id="who">
-      <div class="wrap" data-fade>
-        <h2>For the teams responsible for the material.</h2>
-        <div class="teams">
-          <div>
-            <h3>Asphalt producers and contractors</h3>
-            <p>Your mixture needs to meet a project requirement.</p>
-          </div>
-          <div>
-            <h3>Binder suppliers</h3>
-            <p>Your bitumen falls short of the required grade.</p>
-          </div>
-          <div>
-            <h3>Additive suppliers</h3>
-            <p>You need the right dose for a new material or climate.</p>
-          </div>
+    <!-- 5. Compare. The roles keep it a table for screen readers when phones restyle it.
+         script.js shows one option at a time beside JBRID on small screens. -->
+    <section class="section dark charcoal compare" id="compare">
+      <div class="wrap">
+        <div class="intro" data-fade>
+          <h2 id="compare-title">Where JBRID fits.</h2>
+          <p class="lead">Each option has a role. This is how they usually differ.</p>
         </div>
+        <div class="compare__choices" role="group" aria-labelledby="compare-title" hidden>
+          <button type="button" data-show="1" aria-pressed="true">Testing laboratory</button>
+          <button type="button" data-show="2" aria-pressed="false">Additive supplier</button>
+          <button type="button" data-show="3" aria-pressed="false">Design software</button>
+        </div>
+        <table class="compare__table" role="table" aria-labelledby="compare-title">
+          <thead role="rowgroup">
+            <tr role="row">
+              <td role="cell"></td>
+              <th class="is-jbrid" scope="col" role="columnheader"><img class="compare__logo" src="images/JBRID_Main_For_Dark_Backgrounds.svg" alt="JBRID" width="1931" height="474"></th>
+              <th class="option-1" scope="col" role="columnheader">Testing laboratory</th>
+              <th class="option-2" scope="col" role="columnheader">Additive supplier</th>
+              <th class="option-3" scope="col" role="columnheader">Design software</th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+            <tr role="row">
+              <th scope="row" role="rowheader">Starts with</th>
+              <td class="is-jbrid" role="cell" data-option="JBRID">Your specification and local materials</td>
+              <td class="option-1" role="cell" data-option="Testing laboratory">The samples or design request you submit</td>
+              <td class="option-2" role="cell" data-option="Additive supplier">Their own product</td>
+              <td class="option-3" role="cell" data-option="Design software">The data you enter</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader">Binder and mixture</th>
+              <td class="is-jbrid" role="cell" data-option="JBRID">Designed together</td>
+              <td class="option-1" role="cell" data-option="Testing laboratory">Often handled as separate services</td>
+              <td class="option-2" role="cell" data-option="Additive supplier">Focused on where their product is used</td>
+              <td class="option-3" role="cell" data-option="Design software">Depends on the software</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader">Choosing what to test</th>
+              <td class="is-jbrid" role="cell" data-option="JBRID">We select a focused set of binder and mixture recipes, matched to your specification, local aggregate, climate, and traffic</td>
+              <td class="option-1" role="cell" data-option="Testing laboratory">Usually set by you or your engineer</td>
+              <td class="option-2" role="cell" data-option="Additive supplier">They suggest a dose for their product</td>
+              <td class="option-3" role="cell" data-option="Design software">Your team decides</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader">What you receive</th>
+              <td class="is-jbrid" role="cell" data-option="JBRID">The recipe, test plan, and lab results in one file</td>
+              <td class="option-1" role="cell" data-option="Testing laboratory">Test results or a design report</td>
+              <td class="option-2" role="cell" data-option="Additive supplier">Product and dose guidance</td>
+              <td class="option-3" role="cell" data-option="Design software">Calculations and reports</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader">Best when</th>
+              <td class="is-jbrid" role="cell" data-option="JBRID">You need a design built around local materials</td>
+              <td class="option-1" role="cell" data-option="Testing laboratory">You already know what needs testing</td>
+              <td class="option-2" role="cell" data-option="Additive supplier">You have already chosen a product</td>
+              <td class="option-3" role="cell" data-option="Design software">You have your own design team</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="note">Services vary by provider.</p>
       </div>
     </section>
 
-    <!-- 7. Questions -->
-    <section class="section section--joined ivory">
+    <!-- Curving road -->
+    <img class="wide-photo wide-photo--band" src="images/photo_curving_road_large.webp"
+         srcset="images/photo_curving_road_phone.webp 800w, images/photo_curving_road_medium.webp 1300w, images/photo_curving_road_large.webp 2000w"
+         sizes="100vw" alt="An asphalt road curving through a desert beside a pale, dry plain." width="2000" height="1333" loading="lazy">
+
+    <!-- 6. Questions -->
+    <section class="section ivory">
       <div class="wrap split" data-fade>
         <h2>Questions</h2>
         <div class="questions">
@@ -190,80 +239,27 @@
       </div>
     </section>
 
-    <!-- 8. About -->
-    <section class="section dark charcoal pattern about" id="about">
-      <div class="wrap split" data-fade>
+    <!-- 7. About -->
+    <section class="section dark charcoal about" id="about">
+      <div class="wrap about__layout" data-fade>
         <h2>About JBRID</h2>
-        <p class="lead">JBRID was founded by Joel Lee, a civil engineering student at Georgia Tech whose work focuses on asphalt binder and mixture development.</p>
+        <img class="about__photo" src="images/photo_joel_lee.webp" alt="Joel Lee, founder of JBRID" width="558" height="626" loading="lazy">
+        <div class="about__person">
+          <p class="about__name">Joel Lee</p>
+          <p class="about__title">Founder, CEO</p>
+        </div>
+        <span class="about__divider" aria-hidden="true"></span>
+        <p class="lead about__text">JBRID was founded by Joel Lee, a civil engineering student at Georgia Tech whose work focuses on asphalt binder and mixture development.</p>
       </div>
     </section>
 
-    <!-- 9. Contact -->
+    <!-- 8. Contact -->
     <section class="section dark teal pattern contact" id="contact">
-      <div class="wrap split" data-fade>
-        <div>
-          <h2>Have a specification that is hard to meet?</h2>
-          <p class="lead">Send us the details. We will tell you whether we think we can help.</p>
-          <img class="contact__logo" src="images/JBRID_Stacked_For_Teal_Backgrounds.svg" alt="JBRID, Hybrid Innovation" width="1453" height="1310" loading="lazy">
-          <address class="contact__details">
-            <a href="mailto:joel.lee@jbrid.com">joel.lee@jbrid.com</a>
-            <a href="tel:+17747019929">774.701.9929</a>
-            <span>Atlanta, Georgia</span>
-          </address>
-        </div>
-
-        <!--
-          CONNECT THE FORM: put your form service address in data-endpoint below,
-          for example data-endpoint="https://your.form.service/your_form_id".
-          The service must accept a POST and answer with JSON containing
-          "ok": true or "success": true. While data-endpoint is empty, every
-          submission shows the Not sent message.
-          The mailto action is used only when scripts are unavailable.
-        -->
-        <form class="form" id="project-form" data-endpoint=""
-              action="mailto:joel.lee@jbrid.com" method="post" enctype="text/plain">
-          <div class="field">
-            <label for="name">Name <span>Required</span></label>
-            <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
-            <p class="field__error" id="name-error" hidden></p>
-          </div>
-          <div class="field">
-            <label for="company">Company</label>
-            <input id="company" name="company" type="text" autocomplete="organization">
-          </div>
-          <div class="field">
-            <label for="email">Email <span>Required</span></label>
-            <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
-            <p class="field__error" id="email-error" hidden></p>
-          </div>
-          <div class="field">
-            <label for="location">Project location <span>Required</span></label>
-            <input id="location" name="project_location" type="text" required aria-describedby="location-error">
-            <p class="field__error" id="location-error" hidden></p>
-          </div>
-          <div class="field field--wide">
-            <label for="requirement">Project requirement <span>Required</span></label>
-            <textarea id="requirement" name="project_requirement" rows="3" required aria-describedby="requirement-error"></textarea>
-            <p class="field__error" id="requirement-error" hidden></p>
-          </div>
-          <div class="field field--wide">
-            <label for="materials">Materials available</label>
-            <textarea id="materials" name="materials_available" rows="2"></textarea>
-          </div>
-          <div class="field">
-            <label for="results">Past test results</label>
-            <input id="results" name="past_test_results" type="text">
-          </div>
-          <div class="field">
-            <label for="deadline">Deadline</label>
-            <input id="deadline" name="deadline" type="text">
-          </div>
-          <div class="form__end field--wide">
-            <button class="button" type="submit">Send project details</button>
-            <p class="form__status" id="form-status" role="status"></p>
-            <p class="form__privacy">We use these details only to review and respond to your request.</p>
-          </div>
-        </form>
+      <div class="wrap" data-fade>
+        <h2>Have a specification that is hard to meet?</h2>
+        <p class="lead">Send us the details. We will tell you whether we think we can help.</p>
+        <!-- Opens a new email. In the link, %20 is a space and %0D%0A starts a new line. -->
+        <a class="button contact__button" href="mailto:info@jbrid.com?subject=Project%20inquiry&amp;body=Name:%0D%0ACompany:%0D%0AProject%20location:%0D%0AProject%20requirement:%0D%0AMaterials%20available:%0D%0APast%20test%20results:%0D%0ADeadline:">Email us</a>
       </div>
     </section>
 
@@ -276,7 +272,7 @@
         <p>Hybrid Innovation</p>
       </div>
       <div class="site-footer__contact">
-        <a href="mailto:joel.lee@jbrid.com">joel.lee@jbrid.com</a>
+        <a href="mailto:info@jbrid.com">info@jbrid.com</a>
         <a href="tel:+17747019929">774.701.9929</a>
       </div>
       <p>Copyright 2026 JBRID</p>

@@ -78,15 +78,6 @@ h3, dt { font-size: 1.375rem; font-weight: 400; line-height: 1.3; }
 
 .section { padding-block: var(--section-space); }
 
-/* Two ivory sections in a row are parted by a thin amber line */
-.section--joined { padding-top: 0; }
-.section--joined > .wrap::before {
-  content: "";
-  grid-column: 1 / -1;
-  border-top: var(--line);
-  margin-bottom: calc(var(--section-space) - 5rem);
-}
-
 /* Very large cropped gasket, tone on tone. Each section sets its size and place. */
 .pattern { position: relative; overflow: hidden; }
 .pattern > .wrap { position: relative; }
@@ -104,6 +95,35 @@ h3, dt { font-size: 1.375rem; font-weight: 400; line-height: 1.3; }
   pointer-events: none;
 }
 .teal.pattern::before { background-image: url("images/pattern_gasket_charcoal.svg"); }
+
+/* Decorative photo under a flat charcoal overlay. --overlay sets its strength. */
+.photo { position: relative; overflow: hidden; }
+.photo > .wrap { position: relative; z-index: 1; }
+.photo__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--charcoal);
+  opacity: var(--overlay);
+}
+.photo picture { position: absolute; inset: 0; }
+
+/* Edge to edge photos, shown whole unless cropped to a band */
+.wide-photo { width: 100%; height: auto; }
+.section--photo { padding-bottom: 0; }
+.section--photo .wide-photo { margin-top: var(--section-space); }
+
+@media (min-width: 760px) {
+  .wide-photo--band { aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 80%; }
+}
 
 /* ---------- Buttons and links ---------- */
 
@@ -123,7 +143,6 @@ h3, dt { font-size: 1.375rem; font-weight: 400; line-height: 1.3; }
 }
 .button:hover { background: var(--ivory); border-color: var(--ivory); }
 .button:focus-visible { outline-color: var(--charcoal); outline-offset: -6px; }
-.button[aria-disabled="true"] { cursor: progress; }
 
 .button--small { padding: 0.625rem 1.125rem; font-size: 1rem; }
 
@@ -199,17 +218,12 @@ h3, dt { font-size: 1.375rem; font-weight: 400; line-height: 1.3; }
 /* ---------- 1. Opening ---------- */
 
 .opening {
-  --pattern-size: clamp(27rem, 78vw, 76rem);
-  --pattern-top: -13rem;
-  --pattern-right: -13rem;
+  --overlay: 0.78;
   display: flex;
   align-items: flex-end;
   min-height: min(calc(100vh - var(--header-height)), 60rem);
   min-height: min(calc(100svh - var(--header-height)), 60rem);
   padding-block: clamp(4rem, 9vw, 7rem);
-}
-@media (min-width: 760px) {
-  .opening { --pattern-top: 8%; --pattern-right: -24%; }
 }
 .opening h1 { max-width: 11em; }
 .opening .lead { margin-top: 2rem; }
@@ -237,28 +251,152 @@ h3, dt { font-size: 1.375rem; font-weight: 400; line-height: 1.3; }
 
 /* ---------- 3. Package ---------- */
 
-.package {
-  --pattern-size: clamp(32rem, 62vw, 62rem);
-  --pattern-top: -28%;
-  --pattern-right: -14%;
-}
+/* Default: all three parts open. Also used for reduced motion or if scripts fail. */
+.keep-together { white-space: nowrap; }
 
-.rows { margin-top: clamp(3rem, 6vw, 5.5rem); border-bottom: var(--line); }
-.rows > div {
-  display: grid;
-  gap: 0.5rem;
-  padding-block: clamp(1.5rem, 2.6vw, 2.25rem);
-  border-top: var(--line);
+.diagram {
+  position: relative;
+  margin-top: clamp(3rem, 6vw, 5rem);
 }
-.rows dt { font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 300; }
+.parts { margin: 0; padding: 0; list-style: none; }
+.part { position: relative; }
+.part__title { font-size: clamp(1.625rem, 2.9vw, 2.75rem); font-weight: 300; line-height: 1.15; }
+.part__short { margin-top: 0.75rem; }
+.part__full { margin-top: 1rem; max-width: 34rem; }
 
-@media (min-width: 900px) {
-  .rows > div {
-    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
-    column-gap: clamp(3rem, 8vw, 8rem);
-    align-items: baseline;
+.part__dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 0.8125rem;
+  height: 0.8125rem;
+  margin: -0.40625rem 0 0 -0.40625rem;
+  border: var(--line);
+  border-radius: 50%;
+  background: var(--amber);
+}
+.part__point {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  display: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -1.375rem 0 0 -1.375rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+.part__point:focus-visible { outline-offset: -2px; }
+
+.part__frame, .diagram__outline {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: none;
+  border: var(--line);
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.diagram__line, .diagram__fill, .diagram__lead {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--amber);
+  transform-origin: 0 0;
+}
+.diagram__lead, .diagram__fill { display: none; }
+
+/* Vertical line, parts stacked */
+.package:not(.is-scroll) .diagram { margin-left: 0.5rem; }
+.package:not(.is-scroll) .part { padding: 1.25rem 1.5rem 1.75rem; }
+.package:not(.is-scroll) .part + .part { margin-top: 2.5rem; }
+.package:not(.is-scroll) .diagram__line,
+.package:not(.is-scroll) .diagram__fill { width: 1px; height: 100%; margin-left: -0.5px; }
+
+/* Three open parts side by side, only when nothing moves */
+@media (min-width: 960px) {
+  .package:not(.is-scroll):not(.is-stack) .parts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3rem;
   }
+  .package:not(.is-scroll):not(.is-stack) .diagram { margin-left: 0; }
+  .package:not(.is-scroll):not(.is-stack) .part { margin: 0; padding: 2.25rem 0 0; }
+  .package:not(.is-scroll):not(.is-stack) .part__title { font-size: 1.75rem; }
+  .package:not(.is-scroll):not(.is-stack) .diagram__line { width: 100%; height: 1px; margin: -0.5px 0 0; }
 }
+
+/* Phones and small tablets: each part opens once as it arrives, in space already set aside */
+.is-stack .part__point, .is-stack .part__frame, .is-stack .diagram__fill { display: block; }
+.is-stack .diagram__line, .is-scroll .diagram__line, .is-scroll .diagram__lead { opacity: 0.4; }
+.is-stack .diagram__fill { transform: scaleY(var(--fill, 0)); }
+.is-stack .part__frame {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: scale(0.05);
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.3s;
+}
+.is-stack .part__dot { background: var(--teal); transition: background-color 0.4s; }
+.is-stack .part__full {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(0.5rem);
+  transition: opacity 0.5s 0.45s, transform 0.5s 0.45s, visibility 0s 0.45s;
+}
+.is-stack .is-open .part__frame { opacity: 1; transform: none; }
+.is-stack .is-open .part__dot { background: var(--amber); }
+.is-stack .is-open .part__full { opacity: 1; visibility: visible; transform: none; }
+
+/* Wide screens: the stage stays in view while the page scrolls past it.
+   script.js sets every position below with transforms and opacity. */
+.package.is-scroll { height: 400vh; padding: 0; }
+.is-scroll .package__stage {
+  position: sticky;
+  top: var(--header-height);
+  display: flex;
+  align-items: center;
+  height: calc(100vh - var(--header-height));
+  height: calc(100svh - var(--header-height));
+  overflow: hidden;
+  overflow: clip;
+}
+.is-scroll .diagram { height: var(--diagram-height); margin-top: 6rem; }
+.is-scroll .part { position: absolute; top: 0; left: 0; }
+.is-scroll .part__point, .is-scroll .part__frame,
+.is-scroll .diagram__outline, .is-scroll .diagram__lead, .is-scroll .diagram__fill { display: block; }
+.is-scroll .part__frame { width: var(--open-width); height: var(--panel-height); }
+.is-scroll .part__title, .is-scroll .part__short, .is-scroll .part__full {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
+  max-width: none;
+  transform-origin: 0 0;
+}
+.is-scroll .part__title { font-size: clamp(2.25rem, 2.9vw, 2.75rem); white-space: nowrap; }
+.is-scroll .part__short, .is-scroll .part__full { font-size: clamp(1.0625rem, 1.35vw, 1.25rem); }
+.is-scroll .part__short { width: var(--side-width); }
+.is-scroll .part__full { width: var(--full-width); }
+.is-scroll .part__dot { background: var(--teal); }
+.is-scroll .part__dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--amber);
+  opacity: var(--reached, 0);
+}
+.is-scroll .diagram__line, .is-scroll .diagram__fill { width: 100%; height: 1px; margin-top: -0.5px; }
+.is-scroll .diagram__lead { left: calc(var(--gutter) * -1); width: var(--gutter); height: 1px; margin-top: -0.5px; }
+.is-scroll .diagram__fill { left: calc(var(--gutter) * -1); width: calc(100% + var(--gutter)); }
+.is-scroll .diagram__outline { top: -3rem; width: 100%; height: var(--outline-height); }
+.is-scroll .package__note { margin-top: 2rem; }
 
 /* ---------- 4. Requirements ---------- */
 
@@ -270,167 +408,202 @@ h3, dt { font-size: 1.375rem; font-weight: 400; line-height: 1.3; }
   .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* ---------- 5. Process ---------- */
+/* ---------- 5. Compare ---------- */
 
-.process {
-  --pattern-size: clamp(30rem, 58vw, 58rem);
-  --pattern-bottom: -40%;
-  --pattern-right: -18%;
+.compare__table {
+  width: 100%;
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+  border-spacing: 0;
+  text-align: left;
 }
+.compare__table th, .compare__table td { font-size: 1.0625rem; font-weight: 400; line-height: 1.5; vertical-align: top; }
+.compare tbody th { color: var(--sage); }
+.compare .is-jbrid { background-color: var(--teal); }
 
-/* A thin amber line runs through a small ring at each step */
-.steps {
-  --ring: 0.8125rem;
-  margin-top: clamp(3rem, 6vw, 5.5rem);
-  padding: 0;
-  list-style: none;
-}
-.steps li {
-  position: relative;
-  padding: 0 0 3rem 2.75rem;
-}
-.steps li:last-child { padding-bottom: 0; }
-.steps li::before {
-  content: "";
-  position: absolute;
-  top: 1.1rem;
-  left: 0;
-  width: var(--ring);
-  height: var(--ring);
+/* Negative margins: the left one lines the gasket up with the text below,
+   the others keep the header row the same height as its text. */
+.compare__logo { width: 110px; margin: -0.05rem 0 -0.05rem -0.18rem; }
+
+/* Buttons that choose the option beside JBRID on small screens */
+.compare__choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.625rem; margin-top: 2.5rem; }
+.compare__choices[hidden] { display: none; }
+.compare__choices button {
+  min-height: 3.75rem;
+  padding: 0.5rem;
   border: var(--line);
-  border-radius: 50%;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ivory);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.25;
+  cursor: pointer;
 }
-.steps li:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  top: calc(1.1rem + var(--ring));
-  bottom: -1.1rem;
-  left: calc(var(--ring) / 2 - 0.5px);
-  border-left: var(--line);
-}
-.steps__number {
-  display: block;
-  color: var(--amber);
-  font-size: 2.75rem;
-  font-weight: 300;
-  line-height: 1.1;
-}
-.steps h3 { margin-top: 0.5rem; }
-.steps p { margin-top: 0.5rem; max-width: 24rem; }
+.compare__choices button[aria-pressed="true"] { background: var(--amber); color: var(--charcoal); }
 
-@media (min-width: 760px) {
-  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .steps li, .steps li:last-child { padding: 2.75rem clamp(1.25rem, 2.8vw, 2.5rem) 0 0; }
-  .steps li::before { top: 0; }
-  .steps li:not(:last-child)::after {
-    top: calc(var(--ring) / 2 - 0.5px);
-    right: 0;
-    bottom: auto;
-    left: var(--ring);
-    border-left: 0;
-    border-top: var(--line);
+/* Small screens: each row label sits above its answers */
+@media (max-width: 959px) {
+  .compare__table, .compare tbody { display: block; }
+  .compare thead { display: none; }
+  .compare tbody tr { display: grid; gap: 0.75rem; padding-block: 1.5rem; border-top: 1px solid var(--teal); }
+  .compare tbody td { padding: 0.875rem; border: 1px solid var(--teal); }
+  .compare tbody .is-jbrid { border-color: var(--amber); }
+
+  /* Without scripts every option shows, each under its own name */
+  .compare__table:not(.is-paired) td::before { content: attr(data-option); display: block; }
+
+  .is-paired thead {
+    display: block;
+    position: sticky;
+    top: var(--header-height);
+    z-index: 2;
+    background: var(--charcoal);
   }
-  .steps__number { font-size: 3.5rem; }
-  .steps h3 { margin-top: 1rem; }
+  .is-paired tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .compare .is-paired tbody tr { column-gap: 0; }
+  .is-paired thead td { display: none; }
+  .is-paired thead th { padding: 0.75rem 0.875rem; }
+  .is-paired thead .is-jbrid { border: var(--line); }
+  .is-paired tbody th { grid-column: 1 / -1; }
+  .compare .is-paired tbody td:not(.is-jbrid) { border-color: transparent; }
+  .is-paired .option-1, .is-paired .option-2, .is-paired .option-3 { display: none; }
+  .is-paired[data-shown="1"] .option-1,
+  .is-paired[data-shown="2"] .option-2,
+  .is-paired[data-shown="3"] .option-3 { display: block; }
 }
 
-/* ---------- 6. Who we help ---------- */
+@media (min-width: 960px) {
+  .compare__choices { display: none; }
+  .compare__logo { width: 150px; margin: -0.36rem 0 -0.36rem -0.24rem; }
+  .compare__table { table-layout: fixed; }
+  .compare thead td { width: 15%; }
+  .compare thead .is-jbrid { width: 25%; }
+  .compare__table th, .compare__table td { padding: 1.5rem 1.25rem; }
+  .compare tbody th, .compare tbody td { border-top: 1px solid var(--teal); }
+  .compare tbody th { padding-left: 0; }
 
-#who h2 { max-width: 15em; }
-.teams { display: grid; gap: 2.5rem; margin-top: clamp(3rem, 6vw, 5.5rem); }
-.teams p { margin-top: 0.75rem; max-width: 26rem; }
-
-@media (min-width: 760px) {
-  .teams {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: auto auto;
-    row-gap: 0;
-    column-gap: clamp(2rem, 5vw, 5rem);
+  .compare thead th, .compare thead td {
+    position: sticky;
+    top: var(--header-height);
+    z-index: 2;
+    border-top: 1px solid var(--charcoal);
+    border-bottom: 1px solid var(--teal);
+    background-color: var(--charcoal);
   }
-  /* Keeps the three descriptions on one shared line */
-  .teams > div { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+  .compare thead .is-jbrid { border-bottom-color: var(--charcoal); background-color: var(--teal); }
+  .compare tbody tr:first-child > * { border-top: 0; }
+
+  /* Amber outline: two side lines on every cell, one line above and one below */
+  .compare .is-jbrid { padding-inline: 1.75rem; }
+  .compare tbody .is-jbrid { position: relative; border-top-color: var(--charcoal); }
+  .compare .is-jbrid::before, .compare .is-jbrid::after {
+    content: "";
+    position: absolute;
+    top: -1px;
+    bottom: -1px;
+    border-left: var(--line);
+    transform-origin: 50% 0;
+  }
+  .compare .is-jbrid::before { left: 0; }
+  .compare .is-jbrid::after { right: 0; }
+  .compare thead .is-jbrid { border-top-color: var(--amber); }
+  .compare tbody tr:last-child .is-jbrid { border-bottom: var(--line); }
+
+  /* The row under the pointer brightens; nothing moves */
+  .compare tbody th, .compare tbody td { transition: background-color 0.2s, color 0.2s; }
+  .compare tbody tr:hover > * { background-color: rgb(237 234 226 / 0.05); }
+  .compare tbody tr:hover th { color: var(--ivory); }
+  .compare tbody tr:hover .is-jbrid { background-color: color-mix(in srgb, var(--teal) 92%, var(--ivory)); }
 }
 
-/* ---------- 7. Questions ---------- */
+/* The outline draws in once, row by row */
+@media (min-width: 960px) and (prefers-reduced-motion: no-preference) {
+  .is-drawing .is-jbrid::before, .is-drawing .is-jbrid::after { animation: draw-line 0.22s linear backwards; }
+  .is-drawing thead .is-jbrid { animation: draw-edge 0.3s backwards; }
+  .is-drawing tr:nth-child(1) .is-jbrid { --row: 1; }
+  .is-drawing tr:nth-child(2) .is-jbrid { --row: 2; }
+  .is-drawing tr:nth-child(3) .is-jbrid { --row: 3; }
+  .is-drawing tr:nth-child(4) .is-jbrid { --row: 4; }
+  .is-drawing tr:nth-child(5) .is-jbrid { --row: 5; }
+  .is-drawing thead tr .is-jbrid { --row: 0; }
+  .is-drawing .is-jbrid::before, .is-drawing .is-jbrid::after { animation-delay: calc(0.2s + var(--row) * 0.2s); }
+  .is-drawing tr:last-child td.is-jbrid { animation: draw-edge 0.3s 1.4s backwards; }
+}
+@keyframes draw-line { from { transform: scaleY(0); } }
+@keyframes draw-edge { from { border-color: transparent; } }
+
+/* ---------- 6. Questions ---------- */
 
 .questions { display: grid; gap: 2.5rem; }
 .questions p { margin-top: 0.625rem; max-width: 34rem; }
 
-/* ---------- 8. About ---------- */
+/* ---------- 7. About ---------- */
 
-.about {
-  --pattern-size: clamp(30rem, 54vw, 54rem);
-  --pattern-top: -40%;
-  --pattern-left: -18%;
+.about__layout { display: grid; justify-items: start; }
+.about__photo { width: 100%; max-width: 20rem; margin-top: 2.5rem; }
+.about__person { margin-top: 1.5rem; }
+.about__name { font-size: 1.625rem; font-weight: 300; line-height: 1.3; }
+.about__title { color: var(--sage); }
+.about__divider { width: 4rem; margin-block: 2rem; border-top: var(--line); }
+
+@media (min-width: 960px) {
+  .about__layout {
+    grid-template-columns: auto auto minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto auto 1fr;
+    column-gap: clamp(3rem, 6vw, 6rem);
+  }
+  .about__photo { grid-area: 1 / 1 / -1 / 2; align-self: center; width: 380px; max-width: none; margin: 0; }
+  .about__divider {
+    grid-area: 1 / 2 / -1 / 3;
+    width: 0;
+    height: 100%;
+    margin: 0;
+    border-top: 0;
+    border-left: var(--line);
+  }
+  .about h2 { grid-area: 2 / 3; }
+  .about__text { grid-area: 3 / 3; margin-top: 1.75rem; }
+  .about__person { grid-area: 4 / 3; margin-top: 2.25rem; }
 }
 
-/* ---------- 9. Contact ---------- */
+/* ---------- 8. Contact ---------- */
 
+/* The gasket sits in the lower right corner, clear of the text */
 .contact {
-  --pattern-size: clamp(30rem, 66vw, 66rem);
-  --pattern-bottom: -24%;
-  --pattern-right: -26%;
+  --pattern-size: 22rem;
+  --pattern-right: -12rem;
+  --pattern-bottom: -13.5rem;
+  padding-block: clamp(4.5rem, 7vw, 6.5rem);
 }
+.contact h2 { max-width: 11em; }
 .contact .lead { margin-top: 1.5rem; }
-.contact__logo { width: 15rem; margin: 3.5rem 0 0 -0.52rem; }
-.contact__details {
-  display: grid;
-  justify-items: start;
-  gap: 0.25rem;
-  margin-top: 1.75rem;
-  font-style: normal;
+.contact__button { display: block; margin-top: 2.25rem; }
+.contact__button:focus-visible { outline-color: var(--ivory); outline-offset: 4px; }
+
+@media (min-width: 600px) {
+  .contact { --pattern-size: 40rem; --pattern-right: -18rem; --pattern-bottom: -31.5rem; }
 }
-.contact__details a, .form__status a, .site-footer a {
+
+@media (min-width: 960px) {
+  .contact {
+    --pattern-size: 46rem;
+    --pattern-top: calc(50% - 23rem);
+    --pattern-right: auto;
+    --pattern-bottom: auto;
+    --pattern-left: 68%;
+  }
+  .contact__button { display: inline-block; }
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer a {
   padding-block: 0.25rem;
   text-decoration-color: var(--amber);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.35em;
 }
-.contact__details a:hover, .site-footer a:hover { text-decoration-thickness: 2px; }
-.contact__details span { padding-block: 0.25rem; }
-
-.form { display: grid; gap: 1.5rem; align-content: start; }
-
-.field label {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem;
-  margin-bottom: 0.5rem;
-}
-.field label span { font-size: 0.875rem; }
-
-.field input, .field textarea {
-  display: block;
-  width: 100%;
-  min-height: 3.125rem;
-  padding: 0.75rem 0.875rem;
-  border: 1px solid var(--ivory);
-  border-radius: 2px;
-  background: var(--teal);
-  color: var(--ivory);
-  font: inherit;
-  line-height: 1.5;
-}
-.field textarea { resize: vertical; }
-
-/* Keeps the label in view when the page scrolls to a field */
-.field input, .field textarea { scroll-margin-top: 3.5rem; }
-
-/* Errors: a heavier outline plus a written message */
-.field [aria-invalid="true"] { border: 3px solid var(--ivory); }
-.field__error { margin-top: 0.5rem; }
-
-.form__status:empty { display: none; }
-.form__status { margin-top: 1.5rem; padding: 1rem 1.25rem; border: var(--line); }
-.form__privacy { margin-top: 1.5rem; font-size: 0.9375rem; }
-
-@media (min-width: 560px) {
-  .form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .field--wide { grid-column: 1 / -1; }
-}
-
-/* ---------- Footer ---------- */
+.site-footer a:hover { text-decoration-thickness: 2px; }
 
 .site-footer { padding-block: 3.5rem; }
 .site-footer__inner { display: grid; gap: 2rem; }
