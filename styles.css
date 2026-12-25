@@ -327,31 +327,30 @@ h3, dt { font-size: 1.375rem; font-weight: 400; line-height: 1.3; }
   .package:not(.is-scroll):not(.is-stack) .diagram__line { width: 100%; height: 1px; margin: -0.5px 0 0; }
 }
 
-/* Phones and small tablets: each part opens once as it arrives, in space already set aside */
-.is-stack .part__point, .is-stack .part__frame, .is-stack .diagram__fill { display: block; }
-.is-stack .diagram__line, .is-scroll .diagram__line, .is-scroll .diagram__lead { opacity: 0.4; }
+/* Phones and short screens: a vertical list. Each part brightens as it reaches
+   the middle of the screen. Nothing moves, so nothing can shift. */
+.is-stack .part__frame, .is-stack .diagram__fill { display: block; }
+.is-stack .diagram__line { opacity: 0.4; }
 .is-stack .diagram__fill { transform: scaleY(var(--fill, 0)); }
-.is-stack .part__frame {
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  transform: scale(0.05);
-  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.3s;
-}
-.is-stack .part__dot { background: var(--teal); transition: background-color 0.4s; }
-.is-stack .part__full {
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(0.5rem);
-  transition: opacity 0.5s 0.45s, transform 0.5s 0.45s, visibility 0s 0.45s;
-}
-.is-stack .is-open .part__frame { opacity: 1; transform: none; }
-.is-stack .is-open .part__dot { background: var(--amber); }
-.is-stack .is-open .part__full { opacity: 1; visibility: visible; transform: none; }
+.is-stack .part__frame { width: 100%; height: 100%; opacity: 0; }
+.is-stack .part__dot { background: var(--teal); }
+.is-stack .part :is(h3, p), .is-stack .package__note { opacity: 0.6; }
+.is-stack .is-lit .part__frame, .is-stack .is-lit :is(h3, p), .is-stack .package__note.is-lit { opacity: 1; }
+.is-stack .is-lit .part__dot { background: var(--amber); }
+.is-stack.is-ready :is(.part__frame, h3, p) { transition: opacity 0.45s; }
+.is-stack.is-ready .part__dot { transition: background-color 0.45s; }
 
-/* Wide screens: the stage stays in view while the page scrolls past it.
-   script.js sets every position below with transforms and opacity. */
-.package.is-scroll { height: 400vh; padding: 0; }
+/* Wide screens: the section is pinned while the page scrolls through five
+   stages, each 80vh long. script.js measures the sizes once and sets
+   data-stage (0 to 4). Everything that changes is a transition below. */
+.package__markers { display: none; }
+
+.package.is-scroll {
+  --time: 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  height: calc(100vh - var(--header-height) + 5 * 80vh);
+  height: calc(100svh - var(--header-height) + 5 * 80vh);
+  padding: 0;
+}
 .is-scroll .package__stage {
   position: sticky;
   top: var(--header-height);
@@ -362,23 +361,70 @@ h3, dt { font-size: 1.375rem; font-weight: 400; line-height: 1.3; }
   overflow: hidden;
   overflow: clip;
 }
-.is-scroll .diagram { height: var(--diagram-height); margin-top: 6rem; }
-.is-scroll .part { position: absolute; top: 0; left: 0; }
-.is-scroll .part__point, .is-scroll .part__frame,
-.is-scroll .diagram__outline, .is-scroll .diagram__lead, .is-scroll .diagram__fill { display: block; }
-.is-scroll .part__frame { width: var(--open-width); height: var(--panel-height); }
+.is-scroll .wrap { position: relative; }
+.is-scroll .diagram { height: var(--diagram-height); margin-top: 5.5rem; }
+
+/* Line: the lead runs in from the screen edge, the fill runs to the active stage */
+.is-scroll .diagram__line, .is-scroll .diagram__fill, .is-scroll .diagram__lead {
+  display: block;
+  width: 100%;
+  height: 1px;
+  margin-top: -0.5px;
+}
+.is-scroll .diagram__line { opacity: 0.4; }
+.is-scroll .diagram__fill { transform: scaleX(0); }
+.is-scroll .diagram__lead { left: calc(var(--gutter) * -1); width: var(--gutter); transform-origin: 100% 0; }
+.is-scroll[data-stage="0"] .diagram__lead { opacity: 0.4; }
+.is-scroll[data-stage="2"] .diagram__fill { transform: scaleX(calc(var(--column) / var(--width))); }
+.is-scroll[data-stage="3"] .diagram__fill { transform: scaleX(calc(2 * var(--column) / var(--width))); }
+.is-scroll[data-stage="4"] .diagram__fill { transform: scaleX(calc((var(--width) + var(--outset)) / var(--width))); }
+.is-scroll[data-stage="4"] .diagram__lead { transform: scaleX(calc(var(--outset) / var(--edge))); }
+
+/* Three columns that never move */
+.is-scroll .part { position: absolute; top: 0; left: calc(var(--i) * var(--column) * 1px); width: calc(var(--part) * 1px); }
+.is-scroll .part:nth-child(1) { --i: 0; }
+.is-scroll .part:nth-child(2) { --i: 1; }
+.is-scroll .part:nth-child(3) { --i: 2; }
+.is-scroll .part__point { display: block; }
 .is-scroll .part__title, .is-scroll .part__short, .is-scroll .part__full {
   position: absolute;
-  top: 0;
-  left: 0;
-  margin: 0;
+  left: calc(var(--pad) * 1px);
+  width: calc(var(--text) * 1px);
   max-width: none;
+  margin: 0;
+}
+.is-scroll .part__title {
+  top: calc(var(--title-top) * 1px);
+  width: max-content;
+  font-size: calc(var(--title) * 1px);
+  white-space: nowrap;
+  cursor: pointer;
   transform-origin: 0 0;
 }
-.is-scroll .part__title { font-size: clamp(2.25rem, 2.9vw, 2.75rem); white-space: nowrap; }
-.is-scroll .part__short, .is-scroll .part__full { font-size: clamp(1.0625rem, 1.35vw, 1.25rem); }
-.is-scroll .part__short { width: var(--side-width); }
-.is-scroll .part__full { width: var(--full-width); }
+.is-scroll .part__short, .is-scroll .part__full { font-size: clamp(1rem, 1.3vw, 1.1875rem); line-height: 1.55; }
+.is-scroll .part__short { top: calc(var(--short-top) * 1px); }
+.is-scroll .part__full { top: calc(var(--full-top) * 1px); }
+.is-scroll .part__frame {
+  display: block;
+  width: 100%;
+  height: calc(var(--panel) * 1px);
+  opacity: 0;
+  transform: scale(0.4);
+}
+
+/* Beside the active stage: smaller, dimmed, title only */
+.is-scroll .part__title { opacity: 0.6; transform: scale(var(--title-side)); }
+.is-scroll .part__short, .is-scroll .part__full { opacity: 0; visibility: hidden; }
+
+/* First and last stage: all three parts equal */
+.is-scroll:is([data-stage="0"], [data-stage="4"]) .part__title { opacity: 1; transform: scale(var(--title-equal)); }
+.is-scroll:is([data-stage="0"], [data-stage="4"]) .part__short { opacity: 1; visibility: visible; }
+
+/* The active stage */
+.is-scroll .is-active .part__title { opacity: 1; transform: none; }
+.is-scroll .is-active .part__full { opacity: 1; visibility: visible; }
+.is-scroll .is-active .part__frame { opacity: 1; transform: none; }
+
 .is-scroll .part__dot { background: var(--teal); }
 .is-scroll .part__dot::after {
   content: "";
@@ -386,13 +432,58 @@ h3, dt { font-size: 1.375rem; font-weight: 400; line-height: 1.3; }
   inset: 0;
   border-radius: 50%;
   background: var(--amber);
-  opacity: var(--reached, 0);
+  opacity: 0;
 }
-.is-scroll .diagram__line, .is-scroll .diagram__fill { width: 100%; height: 1px; margin-top: -0.5px; }
-.is-scroll .diagram__lead { left: calc(var(--gutter) * -1); width: var(--gutter); height: 1px; margin-top: -0.5px; }
-.is-scroll .diagram__fill { left: calc(var(--gutter) * -1); width: calc(100% + var(--gutter)); }
-.is-scroll .diagram__outline { top: -3rem; width: 100%; height: var(--outline-height); }
-.is-scroll .package__note { margin-top: 2rem; }
+.is-scroll .is-reached .part__dot::after { opacity: 1; }
+
+/* One outline around all three parts, with the note below it */
+.is-scroll .diagram__outline {
+  display: block;
+  top: -2.5rem;
+  left: calc(var(--outset) * -1px);
+  width: calc((var(--width) + 2 * var(--outset)) * 1px);
+  height: calc(var(--outline) * 1px);
+  opacity: 0;
+}
+.is-scroll .package__note {
+  position: absolute;
+  top: calc(var(--note-top) * 1px);
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+}
+.is-scroll[data-stage="4"] :is(.diagram__outline, .package__note) { opacity: 1; visibility: visible; }
+
+.is-scroll .package__markers { display: flex; justify-content: center; margin-top: 1.5rem; }
+.package__markers button {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.package__markers button::before {
+  content: "";
+  width: 0.625rem;
+  height: 0.625rem;
+  border: 1px solid var(--ivory);
+  border-radius: 50%;
+}
+.package__markers button[aria-current]::before { border-color: var(--amber); background: var(--amber); }
+.package__markers button:focus-visible { outline-offset: -2px; }
+
+/* One change takes 0.45s. Text that leaves is gone before new text arrives. */
+.is-ready :is(.diagram__fill, .diagram__lead, .diagram__outline, .part__frame, .part__title) {
+  transition: transform var(--time), opacity var(--time);
+}
+.is-ready .part__dot::after, .is-ready .package__markers button::before { transition: opacity var(--time), background-color var(--time), border-color var(--time); }
+.is-ready :is(.part__short, .part__full, .package__note) { transition: opacity 0.1s, visibility 0s 0.1s; }
+.is-ready .is-active .part__full,
+.is-ready:is([data-stage="0"], [data-stage="4"]) .part__short,
+.is-ready[data-stage="4"] .package__note { transition: opacity 0.33s 0.12s ease-out, visibility 0s 0.12s; }
 
 /* ---------- 4. Requirements ---------- */
 
